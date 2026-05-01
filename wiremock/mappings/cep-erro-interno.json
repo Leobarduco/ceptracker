@@ -1,0 +1,15 @@
+{
+  "request": {
+    "method": "GET",
+    "url": "/ceps/00000000"
+  },
+  "response": {
+    "status": 500,
+    "headers": {
+      "Content-Type": "application/json"
+    },
+    "jsonBody": {
+      "message": "Erro interno na API externa"
+    }
+  }
+}

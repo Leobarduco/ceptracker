@@ -1,0 +1,98 @@
+openapi: 3.0.3
+info:
+  title: CEP Tracker API
+  version: 1.0.0
+  description: Collection para testar a API local no Insomnia.
+servers:
+  - url: http://localhost:8080
+    description: Local Spring Boot
+paths:
+  /api/v1/health:
+    get:
+      summary: Health
+      operationId: health
+      responses:
+        "200":
+          description: API ativa
+  /api/v1/ceps/{cep}:
+    get:
+      summary: Consultar CEP
+      operationId: consultarCep
+      parameters:
+        - name: cep
+          in: path
+          required: true
+          schema:
+            type: string
+            example: "01001000"
+      responses:
+        "200":
+          description: Endereco encontrado
+        "400":
+          description: CEP invalido
+        "404":
+          description: CEP nao encontrado
+        "502":
+          description: Erro na API externa
+  /api/v1/consultas:
+    get:
+      summary: Listar historico
+      operationId: listarHistorico
+      parameters:
+        - name: page
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 0
+            minimum: 0
+        - name: size
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 10
+            minimum: 1
+        - name: sort
+          in: query
+          required: false
+          schema:
+            type: string
+            default: dataHoraConsulta,desc
+      responses:
+        "200":
+          description: Historico de consultas
+  /api/v1/consultas/{cep}:
+    get:
+      summary: Listar historico por CEP
+      operationId: listarHistoricoPorCep
+      parameters:
+        - name: cep
+          in: path
+          required: true
+          schema:
+            type: string
+            example: "01001000"
+        - name: page
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 0
+            minimum: 0
+        - name: size
+          in: query
+          required: false
+          schema:
+            type: integer
+            default: 10
+            minimum: 1
+        - name: sort
+          in: query
+          required: false
+          schema:
+            type: string
+            default: dataHoraConsulta,desc
+      responses:
+        "200":
+          description: Historico filtrado por CEP

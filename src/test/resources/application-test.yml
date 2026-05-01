@@ -1,0 +1,15 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:cep_tracker;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DB_CLOSE_DELAY=-1
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: none
+  flyway:
+    enabled: true
+
+cep:
+  external-api:
+    base-url: http://localhost:8089

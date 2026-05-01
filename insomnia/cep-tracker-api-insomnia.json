@@ -1,0 +1,206 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-04-30T00:00:00.000Z",
+  "__export_source": "cep-tracker-api",
+  "resources": [
+    {
+      "_id": "wrk_cep_tracker_api",
+      "_type": "workspace",
+      "name": "cep-tracker-api",
+      "description": "Requests locais para testar a API CEP Tracker.",
+      "scope": "collection"
+    },
+    {
+      "_id": "env_cep_tracker_api_local",
+      "_type": "environment",
+      "parentId": "wrk_cep_tracker_api",
+      "name": "Local",
+      "data": {
+        "base_url": "http://localhost:8080",
+        "page": "0",
+        "size": "10",
+        "sort": "dataHoraConsulta,desc"
+      },
+      "dataPropertyOrder": {
+        "&": [
+          "base_url",
+          "page",
+          "size",
+          "sort"
+        ]
+      },
+      "color": "#2e7d32",
+      "isPrivate": false,
+      "metaSortKey": 1
+    },
+    {
+      "_id": "fld_cep_tracker_api",
+      "_type": "request_group",
+      "parentId": "wrk_cep_tracker_api",
+      "name": "CEP Tracker API",
+      "description": "",
+      "environment": {},
+      "environmentPropertyOrder": null,
+      "metaSortKey": 1
+    },
+    {
+      "_id": "req_health",
+      "_type": "request",
+      "parentId": "fld_cep_tracker_api",
+      "name": "Health",
+      "description": "Verifica se a API esta ativa.",
+      "method": "GET",
+      "url": "{{ _.base_url }}/api/v1/health",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": 1,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global"
+    },
+    {
+      "_id": "req_consultar_cep_valido",
+      "_type": "request",
+      "parentId": "fld_cep_tracker_api",
+      "name": "Consultar CEP valido",
+      "description": "Consulta CEP mapeado no WireMock.",
+      "method": "GET",
+      "url": "{{ _.base_url }}/api/v1/ceps/01001000",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": 2,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global"
+    },
+    {
+      "_id": "req_consultar_cep_nao_encontrado",
+      "_type": "request",
+      "parentId": "fld_cep_tracker_api",
+      "name": "Consultar CEP nao encontrado",
+      "description": "Consulta CEP que o WireMock retorna como 404.",
+      "method": "GET",
+      "url": "{{ _.base_url }}/api/v1/ceps/99999999",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": 3,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global"
+    },
+    {
+      "_id": "req_consultar_cep_erro_externo",
+      "_type": "request",
+      "parentId": "fld_cep_tracker_api",
+      "name": "Consultar CEP com erro externo",
+      "description": "Consulta CEP que o WireMock retorna como 500.",
+      "method": "GET",
+      "url": "{{ _.base_url }}/api/v1/ceps/00000000",
+      "body": {},
+      "parameters": [],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": 4,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global"
+    },
+    {
+      "_id": "req_listar_historico",
+      "_type": "request",
+      "parentId": "fld_cep_tracker_api",
+      "name": "Listar historico",
+      "description": "Lista consultas gravadas com paginacao.",
+      "method": "GET",
+      "url": "{{ _.base_url }}/api/v1/consultas",
+      "body": {},
+      "parameters": [
+        {
+          "name": "page",
+          "value": "{{ _.page }}",
+          "disabled": false
+        },
+        {
+          "name": "size",
+          "value": "{{ _.size }}",
+          "disabled": false
+        },
+        {
+          "name": "sort",
+          "value": "{{ _.sort }}",
+          "disabled": false
+        }
+      ],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": 5,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global"
+    },
+    {
+      "_id": "req_listar_historico_por_cep",
+      "_type": "request",
+      "parentId": "fld_cep_tracker_api",
+      "name": "Listar historico por CEP",
+      "description": "Lista consultas gravadas para um CEP especifico com paginacao.",
+      "method": "GET",
+      "url": "{{ _.base_url }}/api/v1/consultas/01001000",
+      "body": {},
+      "parameters": [
+        {
+          "name": "page",
+          "value": "{{ _.page }}",
+          "disabled": false
+        },
+        {
+          "name": "size",
+          "value": "{{ _.size }}",
+          "disabled": false
+        },
+        {
+          "name": "sort",
+          "value": "{{ _.sort }}",
+          "disabled": false
+        }
+      ],
+      "headers": [],
+      "authentication": {},
+      "metaSortKey": 6,
+      "isPrivate": false,
+      "settingStoreCookies": true,
+      "settingSendCookies": true,
+      "settingDisableRenderRequestBody": false,
+      "settingEncodeUrl": true,
+      "settingRebuildPath": true,
+      "settingFollowRedirects": "global"
+    }
+  ]
+}
